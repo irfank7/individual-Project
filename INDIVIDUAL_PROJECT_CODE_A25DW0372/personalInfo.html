@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Personal Info</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .btn-mint:hover {
+            background-color: #882323 !important;
+        }
+        .w3-card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+        .mint-text {
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w3-bar w3-black">
+    <a href="index.html" class="w3-bar-item w3-button w3-text-pink">Home</a>
+    <a href="personalInfo.html" class="w3-bar-item w3-button w3-black">Personal Info</a>
+    <a href="tools.html" class="w3-bar-item w3-button">Tools</a>
+</div>
+
+<div class="w3-container w3-padding-32">
+    <div class="w3-card-4 w3-round-large w3-margin w3-padding w3-row">
+        
+        <div class="w3-col l4 m4 s12 w3-center">
+            <img src="../img/pic2.jpeg" alt="Profile Photo" 
+                 style="width:80%; max-width:200px; border-radius:50%" class="w3-margin">
+            <p><i class="fa fa-user mint-text"></i> <strong>Matric:</strong> A25DW0372</p>
+            <p><i class="fa fa-graduation-cap mint-text"></i> <strong>Program:</strong> Diploma in Computer Science</p>
+            <p><i class="fa fa-tag mint-text"></i> <strong>Section:</strong> 47</p>
+            <p><i class="fa fa-signature mint-text"></i> <strong>Name:</strong> Irfan Khair bin Mohamad Dharween</p>
+        </div>
+        
+        <div class="w3-col l8 m8 s12">
+            <h2 class="mint-text"><i class="fa fa-info-circle"></i> Biodata</h2>
+            <p><strong>Date of Birth:</strong>7 October 2007</p>
+            <p><strong>Email:</strong>irfankhair07@gmail.com</p>
+            <p><strong>Phone:</strong>+60 18 983 4874</p>
+            
+            <h2 class="mint-text"><i class="fa fa-book"></i> Academic Background</h2>
+            <ul class="w3-ul">
+                <li>2025 - Present: Diploma in Computer Science, University Technology Of Malaysia</li>
+                <li>2020 - 2024: SPM, SMK Klebang Besar(3A's)</li>
+            </ul>
+            
+            <h2 class="mint-text"><i class="fa fa-heart"></i> Personal Interests</h2>
+            <ul class="w3-ul">
+                <li>C++ Programming & Web Programming</li>
+                <li>Mobile App Development (Flutter)</li>
+                <li>Badminton & Ping-Pong</li>
+                <li>Travelling</li>
+            </ul>
+            
+            <div class="w3-panel w3-grey w3-round">
+                <h3 class="mint-text"><i class="fa fa-file-alt"></i> My CV</h3>
+                <a href="cv.html" target="_blank" class="w3-button w3-black w3-margin-right">
+                    <i class="fa fa-eye"></i> View CV (HTML)
+                </a>
+                <button onclick="downloadPDF()" class="w3-button w3-black btn-mint">
+                    <i class="fa fa-download"></i> Download CV (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function downloadPDF() {
+        const link = document.createElement('a');
+        link.href = "cv.pdf";
+        link.download = "Irfan_Khair_CV.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+<div class="w3-container w3-black w3-center w3-padding-16">
+    <p>&copy; 2026 Irfan Khair</p>
+</div>
+
+</body>
+</html>

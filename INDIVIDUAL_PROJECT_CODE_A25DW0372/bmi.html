@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>BMI Checker</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .btn-mint:hover {
+            background-color: #2E8B57 !important;
+        }
+        .mint-text {
+            color: #3CB371 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w3-bar w3-black">
+    <a href="index.html" class="w3-bar-item w3-button w3-text-pink">Home</a>
+    <a href="tools.html" class="w3-bar-item w3-button">← Back to Tools</a>
+</div>
+
+<div class="w3-container w3-padding-32 w3-center">
+    <div class="w3-card w3-round w3-padding" style="max-width:400px; margin:auto">
+        <h2 class="black-text"><i class="fa fa-heartbeat"></i> BMI Calculator</h2>
+        <p>Weight: <input type="number" id="weight" class="w3-input w3-border" placeholder="kg"></p>
+        <p>Height: <input type="number" id="height" class="w3-input w3-border" placeholder="cm"></p>
+        <button class="w3-button w3-black btn-mint" onclick="calculateBMI()">Calculate BMI</button>
+        <h3>Your BMI: <span id="bmiResult" class="mint-text">-</span></h3>
+        <p id="bmiCategory" class="w3-large"></p>
+    </div>
+</div>
+
+<script>
+    function calculateBMI() {
+        let weight = parseFloat(document.getElementById('weight').value);
+        let heightCm = parseFloat(document.getElementById('height').value);
+        let bmiSpan = document.getElementById('bmiResult');
+        let categorySpan = document.getElementById('bmiCategory');
+        
+        if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+            bmiSpan.innerHTML = "Invalid input";
+            categorySpan.innerHTML = "";
+            return;
+        }
+        
+        let heightM = heightCm / 100;
+        let bmi = weight / (heightM * heightM);
+        bmi = bmi.toFixed(1);
+        bmiSpan.innerHTML = bmi;
+        
+        if (bmi < 18.5) categorySpan.innerHTML = "Underweight";
+        else if (bmi < 25) categorySpan.innerHTML = "Normal weight ✅";
+        else if (bmi < 30) categorySpan.innerHTML = "Overweight ⚠️";
+        else categorySpan.innerHTML = "Obese ❌";
+    }
+</script>
+
+</body>
+</html>

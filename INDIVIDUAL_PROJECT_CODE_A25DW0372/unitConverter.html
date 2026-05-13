@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Unit Converter</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .btn-mint {
+            background-color: #3CB371 !important;
+        }
+        .btn-mint:hover {
+            background-color: #2E8B57 !important;
+        }
+        .mint-text {
+            color: #3CB371 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w3-bar w3-black">
+    <a href="index.html" class="w3-bar-item w3-button w3-text-pink">Home</a>
+    <a href="tools.html" class="w3-bar-item w3-button">← Back to Tools</a>
+</div>
+
+<div class="w3-container w3-padding-32 w3-center">
+    <div class="w3-card w3-round w3-padding" style="max-width:500px; margin:auto">
+        <h2 class="black-text">Unit Converter (Length)</h2>
+        <p>Enter value: <input type="number" id="inputValue" class="w3-input w3-border" placeholder="Enter a number"></p>
+        
+        <div class="w3-row">
+            <div class="w3-col l6 m6 s12">
+                <button class="w3-button w3-white w3-block w3-margin-small" onclick="convert('cm_to_m')">cm → metre</button>
+                <button class="w3-button w3-white w3-block w3-margin-small" onclick="convert('m_to_cm')">metre → cm</button>
+            </div>
+            <div class="w3-col l6 m6 s12">
+                <button class="w3-button w3-white w3-block w3-margin-small" onclick="convert('m_to_km')">metre → km</button>
+                <button class="w3-button w3-white w3-block w3-margin-small" onclick="convert('km_to_m')">km → metre</button>
+            </div>
+        </div>
+        
+        <h3>Result: <span id="conversionResult" class="black-text">-</span></h3>
+    </div>
+</div>
+
+<script>
+    function convert(type) {
+        let input = parseFloat(document.getElementById('inputValue').value);
+        let resultSpan = document.getElementById('conversionResult');
+        
+        if (isNaN(input)) {
+            resultSpan.innerHTML = "Please enter a valid number";
+            return;
+        }
+        
+        let result;
+        switch(type) {
+            case 'cm_to_m': result = input / 100; break;
+            case 'm_to_cm': result = input * 100; break;
+            case 'm_to_km': result = input / 1000; break;
+            case 'km_to_m': result = input * 1000; break;
+        }
+        resultSpan.innerHTML = result.toFixed(4) + " " + getUnit(type);
+    }
+    
+    function getUnit(type) {
+        const units = {
+            'cm_to_m': 'metres',
+            'm_to_cm': 'cm',
+            'm_to_km': 'km',
+            'km_to_m': 'metres'
+        };
+        return units[type];
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calculator</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .btn-mint {
+            background-color: #3CB371 !important;
+        }
+        .btn-mint:hover {
+            background-color: #2E8B57 !important;
+        }
+        .mint-text {
+            color: #3CB371 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w3-bar w3-black">
+    <a href="index.html" class="w3-bar-item w3-button w3-text-pink">Home</a>
+    <a href="tools.html" class="w3-bar-item w3-button">← Back to Tools</a>
+</div>
+
+<div class="w3-container w3-padding-32 w3-center">
+    <div class="w3-card w3-round w3-padding w3-margin w3-display-container" style="max-width:400px; margin:auto">
+        <h2 class="black-text">Simple Calculator</h2>
+        <input type="number" id="num1" class="w3-input w3-border" placeholder="Enter first number">
+        <input type="number" id="num2" class="w3-input w3-border w3-margin-top" placeholder="Enter second number">
+        
+        <div class="w3-margin-top">
+            <button class="w3-button w3-black w3-margin" onclick="calculate('add')">+ Add</button>
+            <button class="w3-button w3-black w3-margin" onclick="calculate('subtract')">− Subtract</button>
+            <button class="w3-button w3-black w3-margin" onclick="calculate('multiply')">× Multiply</button>
+            <button class="w3-button w3-black w3-margin" onclick="calculate('divide')">÷ Divide</button>
+        </div>
+        
+        <h3>Result: <span id="result" class="black-text">0</span></h3>
+    </div>
+</div>
+
+<script>
+    function calculate(operation) {
+        let num1 = parseFloat(document.getElementById('num1').value);
+        let num2 = parseFloat(document.getElementById('num2').value);
+        let resultSpan = document.getElementById('result');
+        
+        if (isNaN(num1) || isNaN(num2)) {
+            resultSpan.innerHTML = "Please enter both numbers";
+            return;
+        }
+        
+        let result;
+        switch(operation) {
+            case 'add': result = num1 + num2; break;
+            case 'subtract': result = num1 - num2; break;
+            case 'multiply': result = num1 * num2; break;
+            case 'divide': 
+                if (num2 === 0) {
+                    resultSpan.innerHTML = "Cannot divide by zero!";
+                    return;
+                }
+                result = num1 / num2; break;
+        }
+        resultSpan.innerHTML = result;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My CV</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <style>
+        .btn-mint:hover {
+            background-color: #000000 !important;
+        }
+        .mint-text {
+            color: #2E8B57 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="w3-bar w3-black">
+    <a href="index.html" class="w3-bar-item w3-button w3-text-pink">Home</a>
+    <a href="personalInfo.html" class="w3-bar-item w3-button">Personal Info</a>
+    <a href="tools.html" class="w3-bar-item w3-button">Tools</a>
+</div>
+
+<div class="w3-container w3-padding-32">
+    <div class="w3-card w3-round w3-padding">
+        <h1 class="black-text">Curriculum Vitae</h1>
+        <hr class="w3-teal">
+        <h2>Irfan Khair bin Mohamad Dharween</h2>
+        <p><strong>Email:</strong> irfankhair07@gmail.com | <strong>Phone:</strong> +60 18 083 4874</p>
+        
+        <h3 class="black-text">Objective</h3>
+        <p>Seeking an internship position in web development to apply HTML, CSS, and JavaScript skills.</p>
+        
+        <h3 class="black-text">Education</h3>
+        <ul>
+            <li><strong>2025-Present:</strong> Diploma in Computer Science (CGPA: 3.67)</li>
+            <li><strong>2020-2024:</strong> SPM - 3A's</li>
+        </ul>
+        
+        <h3 class="black-text">Skills</h3>
+        <ul>
+            <li>Bahasa Melayu (Expert)</li>
+            <li>English (Intermediate)</li>
+            <li>HTML, CSS, JavaScript (Intermediate)</li>
+            <li>Bootstrap, W3.CSS</li>
+            <li>Basic Python & Java</li>
+        </ul>
+        
+        <h3 class="black-text">Projects</h3>
+        <ul>
+            <li>Personal Website (Current Project)</li>
+            <li>BMI Calculator & Unit Converter</li>
+        </ul>
+        
+        <p class="w3-margin-top">
+            <button onclick="downloadPDF()" class="w3-button w3-black btn-mint">
+                Download PDF Version
+            </button>
+        </p>
+    </div>
+</div>
+
+<script>
+    function downloadPDF() {
+        const link = document.createElement('a');
+        link.href = "cv.pdf";
+        link.download = "Irfan_Khair_CV.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
